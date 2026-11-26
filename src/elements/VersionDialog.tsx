@@ -3,8 +3,11 @@ import type { VoidComponent } from 'solid-js'
 import v4Svg from '../assets/v4.svg';
 import v3Svg from '../assets/v3.svg';
 import { HiOutlineArrowRight, HiOutlineXMark, HiSolidStar } from 'solid-icons/hi';
+import { useLatestRelease } from '../lib/latestRelease';
 
 const VersionDialog: VoidComponent = () => {
+    const release = useLatestRelease();
+
     return (
         <Dialog>
             <Dialog.Trigger class="rounded-lg px-4 py-2 font-medium bg-green-400 text-slate-900 hover:bg-green-300">
@@ -31,7 +34,7 @@ const VersionDialog: VoidComponent = () => {
                                 <HiSolidStar class={'inline-flex text-yellow-500'} /> Recommended
                             </div>
                             <img src={v4Svg} class={'w-full p-6 sm:p-12'} />
-                            <p class={'text-xl lg:text-3xl font-semibold'}>Version 4.0.0 <span class="text-gray-400 text-sm">(latest, recommended)</span></p>
+                            <p class={'text-xl lg:text-3xl font-semibold'}>Version {release().tag.replace(/^v/, '')} <span class="text-gray-400 text-sm">(latest, recommended)</span></p>
                             <p class="text-sm text-green-100">The latest version with brand new features and functions.</p>
                             <div class={'w-full flex justify-end'}>
                                 <a href={'https://docs.jexpanel.com'} class="mt-4 rounded-lg border px-4 py-2 font-medium border-slate-700 bg-slate-800 text-white hover:bg-slate-700">

@@ -9,11 +9,14 @@ import ComparisonTable from "./elements/ComparisonTable";
 import VersionDialog from "./elements/VersionDialog";
 import GetStarted from "./elements/GetStarted";
 import FalconBanner from "./elements/FalconBanner";
+import RepoMovedBanner from "./elements/RepoMovedBanner";
+import { REPO_URL, useLatestRelease } from "./lib/latestRelease";
 
 function App() {
   const words = ["users", "billing", "deployment", "payments", "tickets", "servers", "games"];
 
   const [displayed, setDisplayed] = createSignal("");
+  const release = useLatestRelease();
 
   let wordIndex = 0;
   let charIndex = 0;
@@ -64,6 +67,7 @@ function App() {
 
   return (
     <div class={'bg-slate-950'}>
+      <RepoMovedBanner />
       <div class="relative lg:h-[90vh]">
         <div class="absolute inset-0">
           <div class="relative h-full w-full bg-slate-950 [&>div]:absolute [&>div]:inset-0 [&>div]:bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] [&>div]:bg-[size:14px_24px] [&>div]:[mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]">
@@ -75,9 +79,9 @@ function App() {
           <div class="relative z-10 flex min-w-0 items-center px-4">
             <div class="w-full min-w-0 max-w-5xl">
               <div class="w-full sm:w-3/4 p-3 mb-4 text-xs rounded-lg bg-gray-800/50 flex flex-col sm:flex-row gap-2 sm:gap-0 sm:justify-between">
-                <div><span class="text-green-400 font-bold mr-1">New Release</span> <code>v4.0.0-rc1</code> is now available.</div>
+                <div><span class="text-green-400 font-bold mr-1">New Release</span> <code>{release().tag}</code> is now available.</div>
 
-                <a href={'https://github.com/camwhi-te/jex/releases/v4.0.0-rc1'} class={'text-blue-500'}>Learn More {'>'}</a>
+                <a href={release().url} class={'text-blue-500'}>Learn More {'>'}</a>
               </div>
               <h1 class="mb-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-5xl text-white">
                 Jex handles your
@@ -93,7 +97,7 @@ function App() {
               </p>
               <div class="flex flex-wrap gap-4">
                 <VersionDialog />
-                <a href={'https://github.com/camwhi-te/jex'} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-slate-800 text-white hover:bg-slate-700">
+                <a href={REPO_URL} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-slate-800 text-white hover:bg-slate-700">
                   <HiOutlineStar class={'inline-flex mb-1 mr-1'} /> Star on GitHub
                 </a>
                 <a href={'https://discord.gg/qttGR4Z5Pk'} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-blue-800 text-white hover:bg-slate-700">
