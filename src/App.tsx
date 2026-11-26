@@ -77,7 +77,7 @@ function App() {
               <div class="w-full sm:w-3/4 p-3 mb-4 text-xs rounded-lg bg-gray-800/50 flex flex-col sm:flex-row gap-2 sm:gap-0 sm:justify-between">
                 <div><span class="text-green-400 font-bold mr-1">New Release</span> <code>v4.0.0-rc1</code> is now available.</div>
 
-                <a href={'https://github.com/jexactyl/jexactyl/releases/v4.0.0-rc1'} class={'text-blue-500'}>Learn More {'>'}</a>
+                <a href={'https://github.com/camwhi-te/jex/releases/v4.0.0-rc1'} class={'text-blue-500'}>Learn More {'>'}</a>
               </div>
               <h1 class="mb-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-5xl text-white">
                 Jex handles your
@@ -93,7 +93,7 @@ function App() {
               </p>
               <div class="flex flex-wrap gap-4">
                 <VersionDialog />
-                <a href={'https://github.com/jexactyl/jexactyl'} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-slate-800 text-white hover:bg-slate-700">
+                <a href={'https://github.com/camwhi-te/jex'} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-slate-800 text-white hover:bg-slate-700">
                   <HiOutlineStar class={'inline-flex mb-1 mr-1'} /> Star on GitHub
                 </a>
                 <a href={'https://discord.gg/qttGR4Z5Pk'} class="rounded-lg border px-4 py-2 font-medium border-slate-700 bg-blue-800 text-white hover:bg-slate-700">

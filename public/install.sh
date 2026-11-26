@@ -19,7 +19,7 @@ PANEL_DIR="/var/www/jexactyl"
 DB_NAME="panel"
 DB_USER="jexpanel"
 PHP_VERSION="8.4"
-RELEASE_URL="https://github.com/Jexactyl/Jexactyl/releases/latest/download/panel.tar.gz"
+RELEASE_URL="https://github.com/camwhi-te/jex/releases/latest/download/panel.tar.gz"
 
 CURRENT_STEP=0
 TOTAL_STEPS=0
