@@ -26,9 +26,29 @@ TOTAL_STEPS=0
 
 if [[ -t 1 ]]; then
     RED=$'\e[31m'; GREEN=$'\e[32m'; YELLOW=$'\e[33m'; BLUE=$'\e[34m'; BOLD=$'\e[1m'; RESET=$'\e[0m'
+    ACCENT=$'\e[94m'; DIM=$'\e[2m'
 else
     RED=""; GREEN=""; YELLOW=""; BLUE=""; BOLD=""; RESET=""
+    ACCENT=""; DIM=""
 fi
+
+# Partner offer: Falcon Hosting budget VPS for running Wings. Kept in step with
+# src/elements/FalconBanner.tsx on jexpanel.com: update both if the offer changes.
+FALCON_OFFER_URL="https://falconhosting.co.uk/vps?utm_source=jexpanel.com&utm_medium=referral&utm_campaign=jexpanel&discount_code=JEX20&tier=budget"
+FALCON_PROMO_CODE="JEX20"
+# name|vCPU|RAM|SSD|regular monthly price (GBP)
+FALCON_PLANS=(
+    "Budget-1|1|1 GB|15 GB|3.49"
+    "Budget-2|1|2 GB|30 GB|4.49"
+    "Budget-3|2|4 GB|60 GB|6.49"
+    "Budget-4|2|6 GB|80 GB|8.49"
+    "Budget-5|3|8 GB|100 GB|12.49"
+    "Budget-6|3|12 GB|120 GB|17.49"
+    "Budget-7|4|16 GB|160 GB|22.99"
+    "Budget-8|6|24 GB|200 GB|35.99"
+    "Budget-9|6|32 GB|240 GB|44.99"
+    "Budget-10|8|64 GB|480 GB|79.99"
+)
 
 # ---------------------------------------------------------------------------
 # Basic logging / messaging helpers
@@ -688,6 +708,39 @@ CREDS
 }
 
 # ---------------------------------------------------------------------------
+# Partner offer banner
+# ---------------------------------------------------------------------------
+# Only a left border is drawn, so the box never misaligns: printf pads by
+# bytes, not by on-screen width, and the £/✓ characters are multi-byte.
+# Anything after the last padded column is free to contain them.
+falcon_banner() {
+    local bar="${ACCENT}│${RESET}"
+    local rule="${ACCENT}──────────────────────────────────────────────────────────────${RESET}"
+    local plan name cpu ram ssd price
+
+    echo
+    echo "${ACCENT}╭${rule}"
+    echo "${bar}  ${BOLD}FALCON HOSTING${RESET}  ${DIM}·${RESET}  ${ACCENT}PARTNER OFFER${RESET}"
+    echo "${bar}"
+    echo "${bar}  ${BOLD}Next up: host your Wings node on a ${ACCENT}budget UK VPS${RESET}"
+    echo "${bar}  Full root access and 1 Gbps unmetered bandwidth, from ${BOLD}£3.49/month${RESET}."
+    echo "${bar}"
+    echo "${bar}  ${ACCENT}✓${RESET} KVM, so Docker just works   ${ACCENT}✓${RESET} Dedicated IPv4"
+    echo "${bar}  ${ACCENT}✓${RESET} Path.net DDoS protection    ${ACCENT}✓${RESET} UK data centre"
+    echo "${bar}"
+    printf '%s  %s%-11s %-6s %-7s %-8s %s%s\n' "$bar" "$DIM" "PLAN" "vCPU" "RAM" "SSD" "PRICE" "$RESET"
+    for plan in "${FALCON_PLANS[@]}"; do
+        IFS='|' read -r name cpu ram ssd price <<<"$plan"
+        printf '%s  %-11s %-6s %-7s %-8s £%s/mo\n' "$bar" "$name" "$cpu" "$ram" "$ssd" "$price"
+    done
+    echo "${bar}"
+    echo "${bar}  ${ACCENT}20% OFF${RESET} with code  ${BOLD}${FALCON_PROMO_CODE}${RESET}"
+    echo "${ACCENT}╰${rule}"
+    echo "  View plans: ${ACCENT}${FALCON_OFFER_URL}${RESET}"
+    echo
+}
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 main() {
@@ -704,6 +757,7 @@ main() {
     configure_environment
     configure_webserver
     finalize
+    falcon_banner
 }
 
 main "$@"
